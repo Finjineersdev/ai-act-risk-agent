@@ -7,6 +7,10 @@ updates:
   - package-ecosystem: docker
     directory: /
     schedule: {interval: monthly}
+    # onnxruntime (via fastembed) ships no wheels for a new Python on day one; bump the base image by hand.
+    ignore:
+      - dependency-name: python
+        update-types: [version-update:semver-major, version-update:semver-minor]
   - package-ecosystem: uv
     directory: /
     schedule: {interval: monthly}
