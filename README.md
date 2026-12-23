@@ -143,7 +143,7 @@ system prompt, tools and history are cached between the calls of one run.
 
 ## Live demo
 
-**Try it: https://ai-act-risk-agent-v1-2-0.onrender.com** (free hosting: after a quiet spell the first load takes about a minute to wake up).
+**Try it: https://finjineersdev.github.io/ai-act-risk-agent/** (the examples open at once; your own descriptions run on free hosting that can take a minute to wake up).
 
 The public demo keeps the bill bounded:
 

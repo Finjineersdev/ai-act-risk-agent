@@ -1,0 +1,37 @@
+# The live demo sleeps when idle and takes about 45 s to wake. This publishes the same page with its
+# saved examples to GitHub Pages, so visitors see something at once while the server wakes.
+name: Pages
+on:
+  push:
+    branches: [main]
+    paths: [src/riskagent/static/**, .github/workflows/pages.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency: pages
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      LIVE: https://ai-act-risk-agent-v1-2-0.onrender.com
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: Point the page at the live server
+        run: |
+          sed -i.bak "s|</title>|</title><meta name=\"live\" content=\"$LIVE\">|" src/riskagent/static/index.html
+          rm src/riskagent/static/index.html.bak
+          grep -q 'name="live"' src/riskagent/static/index.html
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d  # v6.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf  # v5.0.1
+        with:
+          path: src/riskagent/static
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1

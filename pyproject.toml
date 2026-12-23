@@ -21,7 +21,7 @@ dependencies = [
 
 [project.urls]
 Repository = "https://github.com/Finjineersdev/ai-act-risk-agent"
-Demo = "https://ai-act-risk-agent-v1-2-0.onrender.com"
+Demo = "https://finjineersdev.github.io/ai-act-risk-agent/"
 
 [build-system]
 requires = ["uv_build>=0.12.7,<0.14.0"]
